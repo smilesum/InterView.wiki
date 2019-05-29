@@ -11,7 +11,7 @@ socket中，在tcp协议层面，数据分为10个报文发放。1-7次很顺利
 
 free -h，buffers 和cached有什么不同
 
-后台进程有什么特点，如果要你设计一个进程是后台进程，你会考虑什么 僵尸进程是什么，如果产生一个僵尸进程，如何查找僵尸进程 孤儿进程是什么 一个进程有20个线程，在某个线程中调用fork，新的进程会有20个线程吗？ tcp/ip 流量控制和拥塞控制 301/302有什么区别？应用上有什么异同。 50X相关错误码的内涵是什么？ close wait和time wait是什么？如何排查？有什么意义？ http req和resp的中数据有哪些 什么是连接的半打开，半关闭状态 假如一个业务依赖单点redis，此redis故障将导致业务不可用，如何改进 redis sharding有哪些做法 当大量数据要求用redis保存，单机单点难以满足需要，设计（换寻找）一个负载均衡的方案 当redis 采用hash做sharding，现在有8个节点，负载方案是 pos = hash(key) % 8，然后保存在pos节点上。这样做有什么好处坏处？当8个节点要扩充到10个节点，应该怎么办？有什么更方便扩充的方案吗？（一致性hash, presharding） 如何保证redis和数据库数据的一致性。比如用户名既保存在数据库，又保存在redis做缓存。有如下操作 update_db(username); update_redis(username)。但是执行update_db后故障，update_redis没有执行。有什么简单办法解决这个问题。
+后台进程有什么特点，如果要你设计一个进程是后台进程，你会考虑什么   close wait和time wait是什么？如何排查？有什么意义？ http req和resp的中数据有哪些 什么是连接的半打开，半关闭状态 假如一个业务依赖单点redis，此redis故障将导致业务不可用，如何改进 redis sharding有哪些做法 当大量数据要求用redis保存，单机单点难以满足需要，设计（换寻找）一个负载均衡的方案 当redis 采用hash做sharding，现在有8个节点，负载方案是 pos = hash(key) % 8，然后保存在pos节点上。这样做有什么好处坏处？当8个节点要扩充到10个节点，应该怎么办？有什么更方便扩充的方案吗？（一致性hash, presharding） 如何保证redis和数据库数据的一致性。比如用户名既保存在数据库，又保存在redis做缓存。有如下操作 update_db(username); update_redis(username)。但是执行update_db后故障，update_redis没有执行。有什么简单办法解决这个问题。
 ```
 
 ## 如何查找僵尸进程
@@ -19,11 +19,3 @@ free -h，buffers 和cached有什么不同
 ps -A -o stat,ppid,pid,cmd|grep '^[Zz]'
 ```
 
-## 301 302状态码区别
-```java
-两个状态码都通过获取响应的location字段进行url重定向
-不同的是301代表原来的url资源已经不存在了
-302表示还存在
-所以301代表永久性转移，302代表暂时性转移。
-Location头部：用于告知客户端去哪里获取资源
-```
